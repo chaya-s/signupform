@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Details</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Sign Up - Details</h2>
+        <div id="message" class="text-center font-weight-bold"></div>
+        <form id="detailsForm">
+            <input type="text" class="form-control mb-3" id="name" placeholder="Full Name">
+            <input type="email" class="form-control mb-3" id="email" placeholder="Email">
+            <input type="text" class="form-control mb-3" id="phone" placeholder="Phone Number">
+            <input type="password" class="form-control mb-3" id="password" placeholder="Password">
+            <input type="password" class="form-control mb-3" id="confirmPassword" placeholder="Confirm Password">
+            <button type="button" class="btn btn-primary btn-block" onclick="validateForm()">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const messageElement = document.getElementById("message");
+
+            messageElement.innerText = "";
+            messageElement.style.color = "red";
+
+            // Validation for Name
+            if (!name) {
+                messageElement.innerText = "Please enter your full name.";
+                return;
+            }
+            if (name.length < 5) {
+                messageElement.innerText = "Name must be at least 5 characters long.";
+                return;
+            }
+
+            // Validation for Email
+            if (!email) {
+                messageElement.innerText = "Please enter your email.";
+                return;
+            }
+            if (!email.includes("@")) {
+                messageElement.innerText = "Please enter a valid email address.";
+                return;
+            }
+
+            // Validation for Phone Number
+            if (!phone) {
+                messageElement.innerText = "Please enter your phone number.";
+                return;
+            }
+            if (!/^\d{10}$/.test(phone) || phone === "1234567890") {
+                messageElement.innerText = "Please enter a valid 10-digit phone number.";
+                return;
+            }
+            
+            // Validation for Password
+            if (!password) {
+                messageElement.innerText = "Please enter a password.";
+                return;
+            }
+            if (password.length < 8) {
+                messageElement.innerText = "Password must be at least 8 characters long.";
+                return;
+            }
+            if (password !== confirmPassword) {
+                messageElement.innerText = "Passwords do not match.";
+                return;
+            }
+            
+            // If all validations pass, show "submitted" message
+            messageElement.style.color = "green";
+            messageElement.innerText = "Submitted successfully!";
+            
+            // You can optionally save data to local storage here if needed
+            // localStorage.setItem('name', name);
+            // localStorage.setItem('email', email);
+            // localStorage.setItem('phone', phone);
+            // localStorage.setItem('password', password);
+
+            // You can also redirect the user after a short delay
+            // setTimeout(() => {
+            //     window.location.href = 'success.html'; 
+            // }, 2000); 
+        }
+    </script>
+</body>
+</html>
